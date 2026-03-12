@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #D4AF37;
+  --color-gold-light: #F4E4A6;
+  --color-gold-dark: #A67C00;
+  --color-dark: #0D0D0D;
+  --color-dark-lighter: #1A1A1A;
+  --color-dark-card: #141414;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-neutral-800;
+  }
+  
+  body {
+    @apply bg-dark text-white antialiased;
+    font-family: var(--font-body);
+  }
+  
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Radio/Checkbox custom styles */
+input[type="radio"],
+input[type="checkbox"] {
+  @apply appearance-none w-5 h-5 border-2 border-gold/50 rounded bg-transparent cursor-pointer transition-all;
+}
+
+input[type="radio"] {
+  @apply rounded-full;
+}
+
+input[type="radio"]:checked,
+input[type="checkbox"]:checked {
+  @apply bg-gold border-gold;
+}
+
+input[type="radio"]:checked::after {
+  content: "";
+  @apply block w-2 h-2 bg-dark rounded-full mx-auto mt-1;
+}
+
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  @apply block text-dark text-xs text-center font-bold leading-4;
+}
+
+/* Ranking drag items */
+.ranking-item {
+  @apply flex items-center gap-3 p-3 bg-dark-card border border-neutral-700 rounded-lg cursor-grab transition-all;
+}
+
+.ranking-item:hover {
+  @apply border-gold/50 bg-dark-lighter;
+}
+
+.ranking-item.dragging {
+  @apply opacity-50 cursor-grabbing border-gold;
+}
+
+/* Gold glow effect */
+.gold-glow {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-gold-dark) 0%,
+    var(--color-gold-light) 50%,
+    var(--color-gold-dark) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
